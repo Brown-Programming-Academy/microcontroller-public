@@ -1,0 +1,8 @@
+[wokwi]
+version = 1
+# build it first: pio run -e arduino
+firmware = '.pio/build/arduino/firmware.bin'
+elf = '.pio/build/arduino/firmware.elf'
+# expose the serial port on TCP 4000 so a real terminal can connect (start the simulator first):
+#   pio device monitor --port rfc2217://localhost:4000 --baud 115200 --echo --eol LF
+rfc2217ServerPort = 4000

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "author": "liorb",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+
+    { "type": "wokwi-potentiometer", "id": "pot", "top": 130, "left": 240, "attrs": {} },
+
+    { "type": "wokwi-led", "id": "led0", "top": -90, "left": 250, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led1", "top": -90, "left": 320, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "led2", "top": -90, "left": 390, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r0", "top": 0, "left": 230, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 0, "left": 300, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 0, "left": 370, "rotate": 90, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "pot:VCC", "esp:3V3.1", "red", [] ],
+    [ "pot:GND", "esp:GND.2", "black", [] ],
+    [ "pot:SIG", "esp:1", "orange", [] ],
+
+    [ "esp:4", "r0:1", "green", [] ],
+    [ "r0:2", "led0:A", "green", [] ],
+    [ "led0:C", "esp:GND.1", "black", [] ],
+    [ "esp:5", "r1:1", "gold", [] ],
+    [ "r1:2", "led1:A", "gold", [] ],
+    [ "led1:C", "esp:GND.1", "black", [] ],
+    [ "esp:6", "r2:1", "red", [] ],
+    [ "r2:2", "led2:A", "red", [] ],
+    [ "led2:C", "esp:GND.1", "black", [] ]
+  ]
+}
