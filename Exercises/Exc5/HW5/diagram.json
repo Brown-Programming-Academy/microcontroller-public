@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "author": "liorb",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu", "top": 150, "left": 260, "attrs": {} },
+    { "type": "wokwi-max7219-matrix", "id": "matrix", "top": -130, "left": 250, "attrs": { "chain": "1" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "imu:VCC", "esp:3V3.1", "red", [] ],
+    [ "imu:GND", "esp:GND.2", "black", [] ],
+    [ "imu:SDA", "esp:8", "green", [] ],
+    [ "imu:SCL", "esp:9", "gold", [] ],
+
+    [ "matrix:V+", "esp:5V", "red", [] ],
+    [ "matrix:GND", "esp:GND.1", "black", [] ],
+    [ "matrix:DIN", "esp:11", "blue", [] ],
+    [ "matrix:CLK", "esp:12", "gold", [] ],
+    [ "matrix:CS", "esp:10", "orange", [] ]
+  ]
+}
