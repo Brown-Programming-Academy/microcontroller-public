@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Exc9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f0e6;
+    --card: #fffbf3;
+    --border: #efe4d2;
+    --ink: #1d1d24;
+    --muted: #5c5a57;
+    --orange: #e8612c;
+    --blue: #2b7de9;
+    --green: #1f9d55;
+    --purple: #8b5cf6;
+    --dark: #21213a;
+    --chip: #f3ede3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1360px;
+    background: var(--bg);
+    font-family: 'Rubik', 'Segoe UI', sans-serif;
+    color: var(--ink);
+    padding: 40px 42px 26px;
+  }
+  .mono, code, pre { font-family: 'JetBrains Mono', Consolas, monospace; }
+
+  /* ---------- header ---------- */
+  header { text-align: center; margin-bottom: 38px; }
+  h1 { font-size: 54px; font-weight: 900; letter-spacing: -0.5px; line-height: 1.1; }
+  h1 .num { color: var(--orange); }
+  h1 .icon { font-size: 50px; margin-left: 10px; }
+  .subtitle { margin-top: 14px; font-size: 17px; color: var(--muted); }
+
+  code {
+    background: var(--chip);
+    border: 1px solid #e6dccb;
+    border-radius: 6px;
+    padding: 1px 7px;
+    font-size: 0.86em;
+    color: #3b3a40;
+    direction: ltr;
+    unicode-bidi: isolate;
+    white-space: nowrap;
+  }
+
+  /* ---------- cards ---------- */
+  .card {
+    position: relative;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 26px;
+    padding: 40px 28px 28px;
+  }
+  .badge {
+    position: absolute;
+    top: -17px;
+    right: 24px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 17px;
+    padding: 6px 18px;
+    border-radius: 999px;
+  }
+  .b-base { background: var(--ink); }
+  .b1 { background: var(--orange); }
+  .b2 { background: var(--blue); }
+  .b3 { background: var(--green); }
+  .b4 { background: var(--purple); }
+
+  h2 { font-size: 27px; font-weight: 800; margin-bottom: 18px; }
+  h2 .e { margin-left: 10px; }
+  p, li { font-size: 16px; line-height: 1.75; }
+  b { font-weight: 700; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 36px; margin-top: 36px; }
+
+  .caption { font-size: 12.5px; color: var(--muted); margin: 16px 2px 6px; }
+
+  pre.dark {
+    background: var(--dark);
+    color: #e6e6f0;
+    border-radius: 16px;
+    padding: 22px 20px;
+    font-size: 14px;
+    line-height: 1.75;
+    direction: ltr;
+    text-align: left;
+    white-space: pre;
+  }
+  .k { color: #7aa2f7; }       /* keyword / directive */
+  .s { color: #e5c07b; }       /* string / value */
+  .c { color: #8a8fa8; }       /* comment */
+  .p { color: #6cb6ff; }       /* prompt */
+  .y { color: #f2c46d; }       /* user input / number */
+  .r { color: #ff6b81; }       /* error / down */
+  .g { color: #4ade80; }       /* success / up */
+  .dim { color: #6b6f8a; }
+
+  /* two small cards (like file/dir cards) */
+  .mini-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .mini {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 14px;
+    text-align: center;
+  }
+  .mini .ico { font-size: 30px; }
+  .mini .t { font-size: 18px; font-weight: 700; margin: 6px 0 4px; }
+  .mini .d { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+  /* base-case / recursive style boxes */
+  .rule-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0 4px; }
+  .rule {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    background: #fff;
+  }
+  .rule .t { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+  .rule .t.o { color: var(--orange); }
+  .rule .t.bl { color: var(--blue); }
+  .rule p { font-size: 15px; line-height: 1.7; }
+
+  ul.dots { list-style: none; margin: 4px 0 0; }
+  ul.dots li { position: relative; padding-right: 22px; }
+  ul.dots li::before {
+    content: "◆"; color: var(--blue); position: absolute; right: 0; top: 0; font-size: 12px; line-height: 2.4;
+  }
+
+  /* LED visual */
+  .leds {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 22px 14px;
+    direction: ltr;
+  }
+  .leds .row {
+    display: grid;
+    grid-template-columns: 90px repeat(3, 70px) 1fr;
+    align-items: center;
+    height: 46px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+  }
+  .leds .head { height: 26px; font-size: 12px; color: var(--muted); }
+  .leds .head span { text-align: center; }
+  .led {
+    width: 26px; height: 26px; border-radius: 50%;
+    margin: 0 auto;
+    border: 2px solid #d8cfc0;
+    background: #f1ece3;
+  }
+  .led.on { background: var(--orange); border-color: #c94b1a; box-shadow: 0 0 12px 3px rgba(232,97,44,.45); }
+  .leds .bits { color: var(--muted); padding-left: 18px; }
+  .leds .bits b { color: var(--orange); }
+  .leds .n {
+    font-weight: 700;
+  }
+  .leds .formula { margin-top: 8px; text-align: center; color: #9a6b4f; font-size: 14px; font-family: 'JetBrains Mono', monospace; }
+
+  /* waveform */
+  .wave { background: var(--dark); border-radius: 16px; padding: 16px 16px 10px; }
+
+  /* numbered action list */
+  .act {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+  .act .num {
+    flex: none;
+    width: 32px; height: 32px;
+    border-radius: 9px;
+    background: var(--chip);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    display: grid; place-items: center;
+    font-size: 15px;
+  }
+  .act .t { font-weight: 700; font-size: 17px; }
+  .act .d { font-size: 14.5px; color: var(--muted); line-height: 1.7; }
+
+  h3.check { color: var(--green); font-size: 20px; font-weight: 800; margin: 22px 0 12px; }
+  .chk {
+    background: #fff;
+    border-right: 4px solid var(--green);
+    border-radius: 12px;
+    padding: 11px 16px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    line-height: 1.7;
+    box-shadow: 0 1px 0 var(--border);
+  }
+
+  /* api table */
+  table.api {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    direction: ltr;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.2px;
+  }
+  table.api th {
+    background: var(--chip);
+    font-family: 'Rubik', sans-serif;
+    font-size: 15px;
+    padding: 9px 14px;
+    text-align: left;
+  }
+  table.api td { padding: 7px 14px; border-top: 1px solid #f0e8da; }
+  table.api td:first-child { color: #2b6cb0; }
+  table.api td:last-child { color: #8b3fd1; }
+
+  .exp {
+    margin-top: 18px;
+    background: #fff6ec;
+    border: 2px dashed #f0b48f;
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  footer {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* ---- HW5 additions ---- */
+  .b5 { background: #0e9aa7; }
+  .grid.one { grid-template-columns: 1fr; }
+  .matrix {
+    background: #fff; border: 2px solid var(--border); border-radius: 16px;
+    padding: 16px 18px; direction: ltr; display: flex; gap: 22px; align-items: center; justify-content: center;
+  }
+  .m8 { display: grid; grid-template-columns: repeat(8, 22px); gap: 4px; background: #1b1b2b; padding: 10px; border-radius: 12px; }
+  .m8 i { width: 22px; height: 22px; border-radius: 50%; background: #34344d; display: block; }
+  .m8 i.on { background: #ff3b3b; box-shadow: 0 0 10px 3px rgba(255,59,59,.55); }
+  .m8 i.mid { background: #4a3a52; }
+  .mtxt { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.9; color: var(--muted); }
+  .mtxt b { color: var(--ink); }
+  table.reg { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 2px solid var(--border);
+    border-radius: 16px; overflow: hidden; direction: ltr; font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-top: 12px; }
+  table.reg th { background: var(--chip); font-family: 'Rubik', sans-serif; font-size: 14px; padding: 7px 12px; text-align: left; }
+  table.reg td { padding: 6px 12px; border-top: 1px solid #f0e8da; }
+  table.reg td:first-child { color: #2b6cb0; font-weight: 600; }
+  table.reg td:nth-child(2) { color: #8b3fd1; }
+  table.reg td:last-child { font-family: 'Rubik', sans-serif; color: var(--muted); direction: rtl; text-align: right; }
+
+  /* ---- wide screen (16:9) ---- */
+  body { width: 1920px; height: 1080px; padding: 28px 42px 16px; }
+  header { margin-bottom: 30px; }
+  .wide { display: grid; grid-template-columns: 1fr 720px; gap: 34px; align-items: start; }
+  .wide h3.check { margin: 12px 0 7px; font-size: 22px; }
+  .wide .chk, .wide p { font-size: 17.5px; }
+  .wide .chk { padding: 7px 16px; margin-bottom: 7px; }
+  .wide pre.dark { font-size: 16px; line-height: 1.85; }
+  footer { margin-top: 18px; }
+
+  /* ---- high contrast ---- */
+  :root { --bg: #ffffff; --card: #ffffff; --border: #9a9aa5; --ink: #000000; --muted: #2b2b30; }
+  .wide .chk { background: #e3eefc; border: 2px solid #1d4f91; border-right-width: 8px; box-shadow: none; color: #000; }
+  .wide h3.check { color: #1d4f91; }
+  code { background: #fff; border-color: #55555f; color: #000; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span class="icon">😴</span>&nbsp;<span class="num">תרגול 9:</span> מצבי שינה ו-Watchdog</h1>
+  <div class="subtitle">כותבים בקובץ <code>sleep_wdt.c</code> &nbsp;•&nbsp; ב-<bdi>ESP-IDF</bdi> &nbsp;•&nbsp; בלי חומרה נוספת, פלט ב-<bdi>Serial Monitor</bdi> (115200)</div>
+</header>
+
+<section class="card">
+  <span class="badge b-base">מה התוכנית עושה</span>
+  <div class="wide">
+  <div>
+  <p>התוכנית מדגימה <b><bdi>Light sleep</bdi></b>, <b><bdi>Deep sleep</bdi></b> ו-<b><bdi>Task Watchdog</bdi></b>, בזה אחר זה, במחזור שחוזר ללא סוף.</p>
+
+  <h3 class="check">הדלקה או לחיצה על <bdi>reset</bdi></h3>
+  <div class="chk">מודפסת הודעה שהלוח הופעל.</div>
+
+  <h3 class="check"><bdi>Light sleep</bdi></h3>
+  <div class="chk">מודפסת הודעה, והלוח נכנס ל-<bdi>light sleep</bdi> למשך <b>3 שניות</b>.</div>
+  <div class="chk">אחרי היקיצה מודפסים <b>משך השינה</b> שנמדד (במילי-שניות) וערכו של משתנה מקומי שהוגדר לפני השינה (<code>42</code>).</div>
+
+  <h3 class="check"><bdi>Deep sleep</bdi></h3>
+  <div class="chk">התוכנית מגדירה שני משתנים סטטיים: <code>saved_value = 1234</code> שנשמר בזמן <bdi>deep sleep</bdi>, ו-<code>lost_value = 5678</code> שלא נשמר. שניהם מודפסים, והלוח נכנס ל-<bdi>deep sleep</bdi> למשך <b>5 שניות</b>.</div>
+  <div class="chk">אחרי היקיצה מודפסת הודעה שהלוח התעורר מ-<bdi>deep sleep</bdi>, יחד עם ערכי שני המשתנים: <code>saved_value</code> עדיין <code>1234</code>, ואילו <code>lost_value</code> חזר ל-<code>0</code>.</div>
+
+  <h3 class="check"><bdi>Task Watchdog</bdi></h3>
+  <div class="chk">לאחר היקיצה מופעל <bdi>watchdog</bdi> על המשימה, עם <bdi>timeout</bdi> של <b>3 שניות</b>.</div>
+  <div class="chk">המשימה "מאכילה" אותו <b>5 פעמים</b>, פעם בשנייה, ומדפיסה הודעה בכל פעם.</div>
+  <div class="chk">לאחר מכן המשימה "נתקעת" ומפסיקה "להאכיל", וה-<bdi>watchdog</bdi> מאפס את הלוח.</div>
+
+  <h3 class="check">אחרי איפוס ה-<bdi>watchdog</bdi></h3>
+  <div class="chk">מודפסת הודעה שה-<bdi>watchdog</bdi> איפס את הלוח, והמחזור מתחיל שוב מ-<bdi>light sleep</bdi>.</div>
+
+  </div>
+  <div>
+  <div class="caption">דוגמת הרצה (בלי הודעות המערכת):</div>
+<pre class="dark"><span class="p">Power on / reset button</span>
+
+[1] Light sleep for 3 seconds...
+    Woke up after 3000 ms, counter is still 42
+
+[2] Deep sleep for 5 seconds (saved_value = 1234, lost_value = 5678)...
+
+Woke up from deep sleep, saved_value = 1234, lost_value = 0
+
+[3] Watchdog, timeout is 3000 ms
+    1: fed the watchdog
+    2: fed the watchdog
+    3: fed the watchdog
+    4: fed the watchdog
+    5: fed the watchdog
+    Task is "stuck" now, no more feeding...
+
+<span class="p">The watchdog reset the chip!</span>
+
+[1] Light sleep for 3 seconds...</pre>
+  </div>
+  </div>
+</section>
+
+<footer>
+  <span dir="ltr">© 2026 Lior Brown</span>
+  <span>מיקרו-בקרים • אוניברסיטת אריאל</span>
+</footer>
+
+<script>
+  document.fonts.ready.then(() => {
+    document.title = 'H=' + Math.ceil(document.body.getBoundingClientRect().height);
+  });
+</script>
+</body>
+</html>
