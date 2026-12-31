@@ -1,0 +1,5 @@
+[wokwi]
+version = 1
+# build it first: pio run -e espidf
+firmware = '.pio/build/espidf/firmware.bin'
+elf = '.pio/build/espidf/firmware.elf'
